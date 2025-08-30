@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Admin Dashboard</h2>
+<div>Total PnL: <b id="total"></b> | Open Positions: <b id="openp"></b></div>
+<ul id="users"></ul>
+<div id="chart" style="height: 400px;"></div>
+<script>
+function load(){
+  fetch("{{ url_for('views.api_admin_overview') }}").then(r=>r.json()).then(d => {
+    document.getElementById('total').innerText = d.total_pnl.toFixed(6);
+    document.getElementById('openp').innerText = d.open_positions;
+    let ul = document.getElementById('users'); ul.innerHTML = '';
+    d.users.forEach(u => {
+      let li = document.createElement('li');
+      li.innerText = u.email + ' | order_size: ' + u.order_size + ' | fee_pct: ' + u.fee_pct;
+      ul.appendChild(li);
+    });
+  });
+}
+load();
+</script>
+{% endblock %}

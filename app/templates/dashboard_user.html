@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>User Dashboard</h2>
+<div id="chart" style="height: 400px;"></div>
+<script>
+fetch("{{ url_for('views.api_user_series') }}").then(r=>r.json()).then(series => {
+  Highcharts.chart('chart', {
+    title: { text: 'PnL (cum)' },
+    xAxis: { type: 'datetime' },
+    series: [{
+      name: 'Cumulative PnL',
+      data: series.map(p => [Date.parse(p.t), p.cum])
+    }]
+  });
+});
+</script>
+{% endblock %}

@@ -1,0 +1,9 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Global Fee</h2>
+<form method="post">
+  <label>Fee % (0-1)</label>
+  <input name="fee_pct" value="0.1"/>
+  <button type="submit">Update</button>
+</form>
+{% endblock %}

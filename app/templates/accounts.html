@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Exchange Accounts</h2>
+<form method="post">
+  <label>User</label>
+  <select name="user_id">
+    {% for v,l in form.user_id.choices %}
+      <option value="{{ v }}">{{ l }}</option>
+    {% endfor %}
+  </select>
+  <label>Exchange</label>
+  <select name="exchange">
+    {% for v,l in form.exchange.choices %}
+      <option value="{{ v }}">{{ l }}</option>
+    {% endfor %}
+  </select>
+  <label>API Key</label><input name="api_key"/>
+  <label>API Secret</label><input name="api_secret"/>
+  <label>Passphrase</label><input name="api_password"/>
+  <label>Sandbox</label><input type="checkbox" name="sandbox" checked/>
+  <button type="submit">Save</button>
+</form>
+<table class="table">
+<thead><tr><th>User</th><th>Exchange</th><th>Sandbox</th></tr></thead>
+<tbody>
+{% for a in accounts %}
+<tr><td>{{ a.user.email }}</td><td>{{ a.exchange }}</td><td>{{ a.sandbox }}</td></tr>
+{% endfor %}
+</tbody>
+</table>
+{% endblock %}

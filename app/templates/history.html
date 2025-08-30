@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Positions History</h2>
+<table class="table">
+  <thead><tr><th>ID</th><th>User</th><th>Exchange</th><th>Symbol</th><th>Status</th><th>Entry</th><th>PNL</th><th>Opened</th><th>Closed</th><th>Action</th></tr></thead>
+  <tbody>
+  {% for p in positions %}
+   <tr>
+     <td>{{ p.id }}</td>
+     <td>{{ p.user.email }}</td>
+     <td>{{ p.exchange }}</td>
+     <td>{{ p.symbol }}</td>
+     <td>{{ p.status }}</td>
+     <td>{{ '%.2f'|format(p.entry_price) }}</td>
+     <td>{{ (p.pnl or 0.0)|round(6) }}</td>
+     <td>{{ p.opened_at }}</td>
+     <td>{{ p.closed_at or '' }}</td>
+     <td>
+      {% if p.status == 'open' %}
+        <form method="post" action="{{ url_for('views.force_close', position_id=p.id) }}">
+          <button type="submit">Force Close</button>
+        </form>
+      {% else %}-{% endif %}
+     </td>
+   </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}
